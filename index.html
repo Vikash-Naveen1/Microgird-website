@@ -2,76 +2,107 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Microgrid Cybersecurity</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f8f9fa;
-    }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px;
-      text-align: center;
-    }
-    section {
-      padding: 40px;
-      max-width: 900px;
-      margin: auto;
-    }
-    h2 {
-      color: #003366;
-    }
-    .cta {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 25px;
-      background-color: #007BFF;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      position: relative;
-      bottom: 0;
-      width: 100%;
-    }
-  </style>
+  <title>Grid Guard | Cyber Defense Platform</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>AI-Powered Cybersecurity for Microgrids</h1>
-    <p>Keep your energy systems secure with real-time threat detection</p>
-  </header>
-  
-  <section>
-    <h2>Why Choose Us?</h2>
-    <ul>
-      <li>Machine learning designed for microgrid cyber threats</li>
-      <li>Real-time monitoring and instant alerts</li>
-      <li>Reduces downtime and operational risk</li>
-      <li>Ongoing updates and expert support</li>
-    </ul>
 
-    <a href="#" class="cta">Request a Free Demo</a>
-    <a href="mailto:info@microgridsecure.com" class="cta">Contact Us</a>
-  </section>
+<canvas id="matrix"></canvas>
 
-  <section>
-    <h2>About Our Solution</h2>
-    <p>Our system provides a tailored cybersecurity layer to microgrids, using proprietary machine learning models trained on real-world threat data. We help ensure uninterrupted power delivery with robust, intelligent protection.</p>
-  </section>
+<header>
+  <h1>🛡 GRID GUARD</h1>
+  <p>AI-Powered Microgrid Cyber Defense Platform</p>
+</header>
 
-  <footer>
-    <p>Contact us: info@microgridsecure.com | +91-XXXXXXXXXX</p>
-    <p>&copy; 2025 MicrogridSecure</p>
-  </footer>
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard" class="container">
+
+  <div class="status-grid">
+    <div class="status-card safe">
+      <h3>GRID STATUS</h3>
+      <span id="gridStatus">SECURE</span>
+    </div>
+    <div class="status-card">
+      <h3>NODES</h3>
+      <span>128 / 130</span>
+    </div>
+    <div class="status-card">
+      <h3>THREATS</h3>
+      <span id="threatCount">0</span>
+    </div>
+    <div class="status-card">
+      <h3>AI CONFIDENCE</h3>
+      <span>98.4%</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🚨 Live Threat Timeline</h2>
+    <div id="events" class="timeline"></div>
+  </div>
+
+  <button class="enter-btn" onclick="enterControlRoom()">
+    ENTER CYBER CONTROL ROOM
+  </button>
+</section>
+
+<!-- ================= CONTROL ROOM ================= -->
+<section id="controlRoom">
+
+  <div id="alertBanner">🚨 CRITICAL GRID ATTACK DETECTED 🚨</div>
+
+  <div class="control-palette">
+
+    <!-- SUMMARY STRIP -->
+    <div class="summary-strip">
+      <span class="sum normal">🟢 Normal: <b id="sumNormal">0</b></span>
+      <span class="sum dos">🟡 DoS: <b id="sumDoS">0</b></span>
+      <span class="sum fdi">🟠 FDI: <b id="sumFDI">0</b></span>
+      <span class="sum spoof">🔴 Spoofing: <b id="sumSpoof">0</b></span>
+    </div>
+
+    <!-- NODE HEALTH -->
+    <div class="node-grid">
+      <h3>⚡ Microgrid Node Health</h3>
+      <div class="nodes" id="nodes"></div>
+    </div>
+
+    <!-- MINI CHART -->
+    <canvas id="attackChart" width="300" height="100"></canvas>
+
+    <!-- DECISION ENGINE -->
+    <div class="decision">
+      <div class="step active" id="step1">Attack Detected</div>
+      <div class="step" id="step2">Severity Classified</div>
+      <div class="step" id="step3">Response Triggered</div>
+      <div class="step" id="step4">Grid Stabilized</div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="control-grid">
+      <div class="card">
+        <h2 id="attack">WAITING...</h2>
+        <p id="severity"></p>
+        <p id="action"></p>
+        <p id="time"></p>
+      </div>
+
+      <div class="logs">
+        <h3>📜 LIVE ATTACK LOGS</h3>
+        <div id="logBox"></div>
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="exitControlRoom()">← BACK TO DASHBOARD</button>
+    <button class="back-btn" onclick="generateReport()">📄 Generate Incident Report</button>
+
+  </div>
+</section>
+
+<footer>
+  Grid Guard © 2025 | Secure • Intelligent • Resilient Microgrids
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

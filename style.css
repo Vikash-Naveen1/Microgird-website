@@ -1,0 +1,226 @@
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #000;
+  color: #e5e7eb;
+  text-align: center;
+}
+
+/* ===== MATRIX ===== */
+#matrix {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: none;
+}
+
+/* ===== HEADER ===== */
+header {
+  padding: 30px;
+  border-bottom: 1px solid #22d3ee;
+}
+header h1 {
+  color: #22d3ee;
+  text-shadow: 0 0 25px #22d3ee;
+}
+header p {
+  color: #94a3b8;
+  letter-spacing: 2px;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* ===== STATUS GRID ===== */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.status-card {
+  background: #0b1220;
+  border: 1px solid #22d3ee;
+  border-radius: 12px;
+  padding: 20px;
+}
+.status-card h3 {
+  color: #94a3b8;
+  font-size: 13px;
+}
+.status-card span {
+  font-size: 22px;
+  font-weight: bold;
+}
+.safe span { color: #22c55e; }
+
+/* ===== PANEL ===== */
+.panel {
+  margin-top: 40px;
+  background: #0b1220;
+  border: 1px solid #22d3ee;
+  border-radius: 14px;
+  padding: 25px;
+}
+.timeline {
+  font-family: monospace;
+  text-align: left;
+  margin-top: 15px;
+}
+.timeline div {
+  padding: 6px 0;
+  border-bottom: 1px solid #1e293b;
+  animation: slideIn 0.4s ease-out;
+}
+
+/* ===== BUTTONS ===== */
+.enter-btn, .back-btn {
+  margin: 40px;
+  padding: 14px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #22d3ee;
+  color: black;
+  cursor: pointer;
+  box-shadow: 0 0 20px #22d3ee;
+}
+.enter-btn:hover, .back-btn:hover {
+  box-shadow: 0 0 35px #22d3ee;
+}
+
+/* ===== CONTROL ROOM ===== */
+#controlRoom { display: none; }
+
+.control-palette {
+  background: rgba(2,6,23,0.96);
+  border: 1px solid #22d3ee;
+  border-radius: 18px;
+  padding: 40px;
+  margin: 60px auto;
+  max-width: 1000px;
+  box-shadow: 0 0 40px rgba(34,211,238,0.4);
+}
+
+/* ===== SUMMARY ===== */
+.summary-strip {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  background: #020617;
+  border-radius: 10px;
+  border: 1px solid #22d3ee;
+  margin-bottom: 20px;
+}
+.sum { font-size: 14px; }
+.normal { color:#22c55e }
+.dos { color:#facc15 }
+.fdi { color:#fb923c }
+.spoof { color:#ef4444 }
+
+/* ===== NODES ===== */
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+.node {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.node.warn { background:#facc15 }
+.node.crit { background:#ef4444 }
+
+/* ===== DECISION ===== */
+.decision {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+.step {
+  width: 23%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #22d3ee;
+  font-size: 12px;
+}
+.step.active {
+  box-shadow: 0 0 15px #22d3ee;
+}
+
+/* ===== MAIN GRID ===== */
+.control-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.card, .logs {
+  background: #020617;
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid #22d3ee;
+}
+#logBox {
+  font-family: monospace;
+  font-size: 12px;
+  height: 200px;
+  overflow-y: auto;
+}
+
+/* ===== ALERT ===== */
+#alertBanner {
+  display: none;
+  background: #7f1d1d;
+  color: #fecaca;
+  padding: 12px;
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+/* ===== CYBER EFFECTS ===== */
+.cyber-mode .card {
+  animation: pulse 2.5s infinite;
+}
+.palette-shake {
+  animation: shake 0.15s infinite;
+}
+
+/* ===== ATTACK THEMES ===== */
+.cyber-normal { --glow:#22c55e }
+.cyber-dos { --glow:#facc15 }
+.cyber-fdi { --glow:#fb923c }
+.cyber-spoofing { --glow:#ef4444 }
+
+.cyber-normal .control-palette,
+.cyber-dos .control-palette,
+.cyber-fdi .control-palette,
+.cyber-spoofing .control-palette {
+  border-color: var(--glow);
+  box-shadow: 0 0 35px var(--glow);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes blink { 50%{opacity:.3} }
+@keyframes pulse { 50%{box-shadow:0 0 40px #22d3ee} }
+@keyframes shake {
+  25%{transform:translate(2px,0)}
+  50%{transform:translate(0,2px)}
+}
+@keyframes slideIn {
+  from{opacity:0;transform:translateX(-10px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* ===== FOOTER ===== */
+footer {
+  margin: 60px;
+  color: #64748b;
+}
